@@ -34,6 +34,7 @@ xây dựng project theo MVC
 	      `xsi:schemaLocation="http://java.sun.com/xml/ns/javaee `
 	      `http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"`
 	      `version="3.0">`
+`<display-name>tên dự án</display-name>`
 `</web-app>`
 
 
