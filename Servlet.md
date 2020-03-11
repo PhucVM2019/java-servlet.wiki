@@ -24,7 +24,7 @@ sau khi tạo xong cấu hình cho project sử dụng dc java 8
        `</plugins>`
    `</build>`
 
-có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 1.8
+có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 8
 xây dựng project theo MVC
 - trong thư mục **webapp** tạo 1 thư mục **WEB-INF** trong thư mục **WEB-INF** tạo 1 file **web.xml** đồng thời trong **webapp** tạo 1 folder **views** 
 - trong **web.xml** [chi tiết tham khảo thêm tại](https://mkyong.com/web-development/the-web-xml-deployment-descriptor-examples/)
