@@ -78,4 +78,7 @@ trong doGet của HomController
 > RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
 > rd.forward(req, resp)
 > }_
-### Như vậy là đã có thể chạy 1 project cơ bản 
+### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
+để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
+
+## Tiếp theo 
