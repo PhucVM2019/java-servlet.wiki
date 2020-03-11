@@ -29,7 +29,8 @@ sau khi tạo xong cấu hình cho project sử dụng dc java 8
 ```
 
 có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 8
-xây dựng project theo MVC
+
+Xây dựng project theo MVC
 - trong thư mục **webapp** tạo 1 thư mục **WEB-INF** trong thư mục **WEB-INF** tạo 1 file **web.xml** đồng thời trong **webapp** tạo 1 folder **views** 
 - trong **web.xml** [chi tiết tham khảo thêm tại](https://mkyong.com/web-development/the-web-xml-deployment-descriptor-examples/)
 ```
@@ -92,10 +93,53 @@ trong doGet của HomController
 ```
 protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
    RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
-   rd.forward(req, resp)
+   rd.forward(req, resp);
 }
 ```
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
-## Tiếp theo 
+## Tiếp theo để tương tác được với model
+tạo model **com.phucvm.modal** _(tenmien.domain.controller)_ và tạo 1 class **UserModel**
+
+để controller có thể tương tác được với model 
+
+```
+@WebServlet(urlPatterns = {"/trang-chu"}
+public class HomeController extends HttpServlet{
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        UserModel UserModel  = new UserModel();
+        UserModel.setFullName("hello Phuc");
+        request.setAttribute("model", UserModel);
+        RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
+        rd.forward(req, resp);
+    }
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
+}
+```
+trong ```request.setAttribute("model", UserModel);```  _**model**_ ở đây là biến trả kết quả ra **view** 
+phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl. Trong file home.jsp
+```
+<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> 
+<!DOCTYPE html>
+<html>
+   <head>
+   <meta charset="UTF-8">
+   <title>Trang chủ</title>
+   </head>
+   <body>
+      <p>${model.fullName}</p>
+   </body>
+</html>
+```
+Để xử lý những phần hay dùng trong view ví dụ: ```<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>``` thì ta nên tạo 1 thư mục webapp/common/taglib.jsp trong taglib.jsp chứa tất cả các thư viện dùng chung
+```
+<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
+...
+```
+ở đâu có sử dụng chỉ cần include taglib vào bằng cú pháp sau
+```
+<%@include file="common/taglib.jsp" %>
+```
+## basic nhất để tương tác với model 👍 
