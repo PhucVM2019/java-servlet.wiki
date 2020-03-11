@@ -142,4 +142,11 @@ phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl.
 ```
 <%@include file="common/taglib.jsp" %>
 ```
-## basic nhất để tương tác với model 👍 
+### Basic nhất để tương tác với model 👍 
+**_note : để nhúng link file js hay css trong jsp _**
+```
+<link rel="stylesheet" type="text/css" href="<c:url value='_link file_' ">
+<script type="text/javascript" src="<c:url value='_link file_'"></script>
+```
+## Để có thể tương tác được với database
+
