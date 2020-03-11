@@ -64,5 +64,5 @@ xây dựng project theo MVC
 trong **properties** có thể tự định nghĩa các version của các thư viện rồi gọi lại trong thư viện bằng {}
 ### tạo controller
 tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ xong tạo class có tên **HomeController** để sử dụng được HomeController thì cần **extends HttpServlet** [(xem thêm tại)](https://docs.oracle.com/cd/E13214_01/wli/docs81/javadoc/adk/com/bea/web/ControllerServlet.html) 
-- thay vì dùng [servlet-mapping](https://docs.oracle.com/cd/E13222_01/wls/docs92/webapp/configureservlet.html) trong file web.xml để có thể định nghĩa và gọi được controller. Thì có thể dùng Annotation khá là đơn giản đấy là @WebServlet [(chi tiết)](https://www.codejava.net/java-ee/servlet/webservlet-annotation-examples) 
+- thay vì dùng [_servlet-mapping_](https://docs.oracle.com/cd/E13222_01/wls/docs92/webapp/configureservlet.html) trong file **web.xml** để có thể định nghĩa và gọi được controller. Thì có thể dùng Annotation khá là đơn giản đấy là @WebServlet [(chi tiết)](https://www.codejava.net/java-ee/servlet/webservlet-annotation-examples) 
 
