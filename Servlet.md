@@ -166,3 +166,4 @@ tạo packages cho các tầng sử lý logic(_business Logic_) có tên **com.p
 **Trong tầng _service_** tạo interface có tên bắt đầu bằng _i +name + service_  vidu: **iUserNameService**
 
 Tạo packages trong **com.phucvm.service.impl** cũng **implements iUserNameService**
+xong cấu trúc đơn giản theo đúng mô hình 3 tầng 
