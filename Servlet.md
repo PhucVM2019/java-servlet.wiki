@@ -148,5 +148,15 @@ phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl.
 <link rel="stylesheet" type="text/css" href="<c:url value='_link file_' ">
 <script type="text/javascript" src="<c:url value='_link file_'"></script>
 ```
-## Để có thể tương tác được với database
+## Tạo tầng DAO
+```
+project sẽ chia theo 3 tầng
+    -Presentation layer (MVC| controller, model, view)
+    -business Logic
+    -data access layer (DAO): kết nối trực tiếp với csdl 
+```
+tạo packages cho các tầng sử lý logic(_business Logic_) có tên **com.phucvm.service** và tầng Dao(_data access layer_) **com.phucvm.dao** 
 
+trong tầng **Dao** tạo 1 packages **com.phucvm.dao.impl** 
+- trong **com.phucvm.dao**  tạo các interface có tên bắt đầu bằng i, vidu : **iUserName**
+- trong  **com.phucvm.dao.impl** tạo tầng dao UserName implements iUserName**
