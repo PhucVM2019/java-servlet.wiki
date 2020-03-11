@@ -73,13 +73,22 @@ tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý
 - thay vì dùng [_servlet-mapping_](https://docs.oracle.com/cd/E13222_01/wls/docs92/webapp/configureservlet.html) trong file **web.xml** để có thể định nghĩa và gọi được controller. Thì có thể dùng [Annotation](https://www.tutorialspoint.com/servlets/servlets-annotations.htm) khá là đơn giản đấy là @WebServlet [(chi tiết)](https://www.codejava.net/java-ee/servlet/webservlet-annotation-examples) 
 - trong controller tạo _doGet_ và _doPost_
 ```
-protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
-protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
+@WebServlet(urlPatterns = {"/trang-chu"}
+public class HomeController extends HttpServlet{
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
+}
+ 
+ 
 ```
 ### Tạo View
 trong thư mục **webapp/views** tạo file _**home.jsp**_ 
 trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
-trong file thư mục webap/index.jsp thêm `<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> <c:redirect url = "/trang-chu"/>` 
+trong file thư mục **webap/index.jsp** thêm 
+```
+<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> 
+<c:redirect url = "/trang-chu"/>
+```
 - trong servlet để có thể trả về view thì cần làm quen với _**RequestDispatcher**_ 
 trong doGet của HomController 
 ```
