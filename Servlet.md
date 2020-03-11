@@ -43,4 +43,20 @@ xây dựng project theo MVC
 `</web-app>`
 - trong thư mục **web-app** tạo 1 file jsp có tên là **index.jsp**
 - đoạn `<welcome-file-list>` được thêm trong **web-app** mục đích là những file mặc định sẽ chạy đầu tiên khi start project ở đây là file index.jsp hoặc file default.html _(chỉ cần 1 trong 2)_
-
+- khi làm việc với servlet thì luôn làm việc với 2 library luôn luôn phải có là [jsp api ](https://mvnrepository.com/artifact/javax.servlet/jsp-api/2.0) và [servlet API](https://mvnrepository.com/artifact/javax.servlet/servlet-api/2.5) thì để maven có thể dowload về thì cần có 
+`  <dependencies>`
+    `<!-- https://mvnrepository.com/artifact/javax.servlet/jsp-api -->`
+    `<dependency>`
+          `<groupId>javax.servlet</groupId>`
+          `<artifactId>jsp-api</artifactId>`
+          `<version>2.0</version>`
+          `<scope>provided</scope>`
+      `</dependency>`
+      <!-- https://mvnrepository.com/artifact/javax.servlet/servlet-api -->
+      `<dependency>`
+          `<groupId>javax.servlet</groupId>`
+          `<artifactId>servlet-api</artifactId>`
+          `<version>2.5</version>`
+          `<scope>provided</scope>`
+      `</dependency>`
+   `</dependencies>`
