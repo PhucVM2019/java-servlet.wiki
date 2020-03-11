@@ -4,10 +4,12 @@
 sau khi tạo xong cấu hình cho project sử dụng dc java 8
 - trong file **pom.xml**
  [chi tiết tham khảo thêm](https://mkyong.com/maven/how-to-tell-maven-to-use-java-8/)
- `<properties>`
-        `<maven.compiler.target>1.8</maven.compiler.target>`
-        `<maven.compiler.source>1.8</maven.compiler.source>`
-  `</properties>`
+``` 
+<properties>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.source>1.8</maven.compiler.source>
+  </properties>
+```
 - thêm 1 đoạn này nữa
 
 ```
@@ -30,56 +32,62 @@ có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 8
 xây dựng project theo MVC
 - trong thư mục **webapp** tạo 1 thư mục **WEB-INF** trong thư mục **WEB-INF** tạo 1 file **web.xml** đồng thời trong **webapp** tạo 1 folder **views** 
 - trong **web.xml** [chi tiết tham khảo thêm tại](https://mkyong.com/web-development/the-web-xml-deployment-descriptor-examples/)
+```
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+	      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	      xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
+	      http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+	      version="3.0">
+  <display-name>tên dự án</display-name>
 
-`<web-app xmlns="http://java.sun.com/xml/ns/javaee"`
-	      `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`
-	      `xsi:schemaLocation="http://java.sun.com/xml/ns/javaee `
-	      `http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"`
-	      `version="3.0">`
-`<display-name>tên dự án</display-name>`
-
-`<welcome-file-list>  `
-   `<welcome-file>index.jsp</welcome-file>  `
-   `<welcome-file>default.html</welcome-file>  `
-`</welcome-file-list> ` 
-`</web-app>`
+  <welcome-file-list>  
+     <welcome-file>index.jsp</welcome-file>  
+     <welcome-file>default.html</welcome-file>  
+  </welcome-file-list> 
+</web-app>
+```
 - trong thư mục **web-app** tạo 1 file jsp có tên là **index.jsp**
 - đoạn `<welcome-file-list>` được thêm trong **web-app** mục đích là những file mặc định sẽ chạy đầu tiên khi start project ở đây là file index.jsp hoặc file default.html _(chỉ cần 1 trong 2)_
 - khi làm việc với servlet thì luôn làm việc với 2 library luôn luôn phải có là [jsp api ](https://mvnrepository.com/artifact/javax.servlet/jsp-api/2.0) và [servlet API](https://mvnrepository.com/artifact/javax.servlet/servlet-api/2.5). Để maven có thể dowload về thì cần có 
-`  <dependencies>`
-    `<!-- https://mvnrepository.com/artifact/javax.servlet/jsp-api -->`
-    `<dependency>`
-          `<groupId>javax.servlet</groupId>`
-          `<artifactId>jsp-api</artifactId>`
-          `<version>2.0</version>`
-          `<scope>provided</scope>`
-      `</dependency>`
+```
+  <dependencies>
+    <!-- https://mvnrepository.com/artifact/javax.servlet/jsp-api -->
+    <dependency>
+          <groupId>javax.servlet</groupId>
+          <artifactId>jsp-api</artifactId>
+          <version>2.0</version>
+          <scope>provided</scope>
+      </dependency>
       <!-- https://mvnrepository.com/artifact/javax.servlet/servlet-api -->
-      `<dependency>`
-          `<groupId>javax.servlet</groupId>`
-          `<artifactId>servlet-api</artifactId>`
-          `<version>2.5</version>`
-          `<scope>provided</scope>`
-      `</dependency>`
-   `</dependencies>`
-
+      <dependency>
+          <groupId>javax.servlet</groupId>
+          <artifactId>servlet-api</artifactId>
+          <version>2.5</version>
+          <scope>provided</scope>
+      </dependency>
+   </dependencies>
+```
 trong **properties** có thể tự định nghĩa các version của các thư viện rồi gọi lại trong thư viện bằng {}
 ### tạo controller
 tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ xong tạo class có tên **HomeController** để sử dụng được HomeController thì cần **extends HttpServlet** [(xem thêm tại)](https://docs.oracle.com/cd/E13214_01/wli/docs81/javadoc/adk/com/bea/web/ControllerServlet.html) 
 - thay vì dùng [_servlet-mapping_](https://docs.oracle.com/cd/E13222_01/wls/docs92/webapp/configureservlet.html) trong file **web.xml** để có thể định nghĩa và gọi được controller. Thì có thể dùng [Annotation](https://www.tutorialspoint.com/servlets/servlets-annotations.htm) khá là đơn giản đấy là @WebServlet [(chi tiết)](https://www.codejava.net/java-ee/servlet/webservlet-annotation-examples) 
 - trong controller tạo _doGet_ và _doPost_
->  _protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
->  _protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
+```
+protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
+protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
+```
 ### Tạo View
 trong thư mục **webapp/views** tạo file _**home.jsp**_ 
 trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
 trong file thư mục webap/index.jsp thêm `<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> <c:redirect url = "/trang-chu"/>` 
 - trong servlet để có thể trả về view thì cần làm quen với _**RequestDispatcher**_ 
 trong doGet của HomController 
->  _protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-> RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
-> rd.forward(req, resp)
-> }_
+```
+protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
+rd.forward(req, resp)
+}
+```
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
