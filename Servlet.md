@@ -66,8 +66,8 @@ trong **properties** có thể tự định nghĩa các version của các thư 
 tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ xong tạo class có tên **HomeController** để sử dụng được HomeController thì cần **extends HttpServlet** [(xem thêm tại)](https://docs.oracle.com/cd/E13214_01/wli/docs81/javadoc/adk/com/bea/web/ControllerServlet.html) 
 - thay vì dùng [_servlet-mapping_](https://docs.oracle.com/cd/E13222_01/wls/docs92/webapp/configureservlet.html) trong file **web.xml** để có thể định nghĩa và gọi được controller. Thì có thể dùng [Annotation](https://www.tutorialspoint.com/servlets/servlets-annotations.htm) khá là đơn giản đấy là @WebServlet [(chi tiết)](https://www.codejava.net/java-ee/servlet/webservlet-annotation-examples) 
 - trong controller tạo _doGet_ và _doPost_
-- _protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
-- _protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
+>  _protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
+>  _protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
 ### Tạo View
 trong thư mục **webapp/views** tạo file _**home.jsp**_ 
 trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
@@ -78,3 +78,4 @@ trong doGet của HomController
 > RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
 > rd.forward(req, resp)
 > }_
+### Như vậy là đã có thể chạy 1 project cơ bản 
