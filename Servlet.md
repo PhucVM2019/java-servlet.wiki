@@ -10,19 +10,21 @@ sau khi tạo xong cấu hình cho project sử dụng dc java 8
   `</properties>`
 - thêm 1 đoạn này nữa
 
-`<build>`
-     `<plugins>`
-          `<plugin>`
-               `<groupId>org.apache.maven.plugins</groupId>`
-               `<artifactId>maven-compiler-plugin</artifactId>`
-               `<version>3.6.1</version>`
-               `<configuration>`
-                   `<source>1.8</source>`
-                   `<target>1.8</target>`
-              `</configuration>`
-          `</plugin>`
-     `</plugins>`
-`</build>`
+```
+<build>
+     <plugins>
+          <plugin>
+               <groupId>org.apache.maven.plugins</groupId>
+               <artifactId>maven-compiler-plugin</artifactId>
+               <version>3.6.1</version>
+               <configuration>
+                   <source>1.8</source>
+                   <target>1.8</target>
+              </configuration>
+          </plugin>
+     </plugins>
+</build>
+```
 
 có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 8
 xây dựng project theo MVC
