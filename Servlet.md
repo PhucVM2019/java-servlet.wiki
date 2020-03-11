@@ -161,3 +161,4 @@ trong tầng **Dao** tạo 1 packages **com.phucvm.dao.impl**
 - trong **com.phucvm.dao**  tạo các interface có tên bắt đầu bằng i, vidu : **iUserName**
 - trong  **com.phucvm.dao.impl** tạo tầng dao UserName implements iUserName**
 - mục đích của tạo interface dựa vào cái này [Dependency inversion principle](https://toidicodedao.com/2015/03/24/solid-la-gi-ap-dung-cac-nguyen-ly-solid-de-tro-thanh-lap-trinh-vien-code-cung/)
+- _ trong jdbc thì kết quả trả về là 1 đối tượng _ [Result Sets](https://www.tutorialspoint.com/jdbc/jdbc-result-sets.htm)
