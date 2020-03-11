@@ -63,5 +63,5 @@ xây dựng project theo MVC
 
 trong **properties** có thể tự định nghĩa các version của các thư viện rồi gọi lại trong thư viện bằng {}
 ### tạo controller
-tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ 
+tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ xong tạo class có tên **HomeController** để sử dụng được HomeController thì cần **extends HttpServlet** [(xem thêm tại)](https://docs.oracle.com/cd/E13214_01/wli/docs81/javadoc/adk/com/bea/web/ControllerServlet.html) 
 
