@@ -10,19 +10,19 @@ sau khi tạo xong cấu hình cho project sử dụng dc java 8
   `</properties>`
 - thêm 1 đoạn này nữa
 
-` <build>`
-      `<plugins>`
-           `<plugin>`
+`<build>`
+     `<plugins>`
+          `<plugin>`
                `<groupId>org.apache.maven.plugins</groupId>`
                `<artifactId>maven-compiler-plugin</artifactId>`
                `<version>3.6.1</version>`
                `<configuration>`
                    `<source>1.8</source>`
                    `<target>1.8</target>`
-               `</configuration>`
-           `</plugin>`
-       `</plugins>`
-   `</build>`
+              `</configuration>`
+          `</plugin>`
+     `</plugins>`
+`</build>`
 
 có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 8
 xây dựng project theo MVC
@@ -60,3 +60,8 @@ xây dựng project theo MVC
           `<scope>provided</scope>`
       `</dependency>`
    `</dependencies>`
+
+trong **properties** có thể tự định nghĩa các version của các thư viện rồi gọi lại trong thư viện bằng {}
+### tạo controller
+tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ 
+
