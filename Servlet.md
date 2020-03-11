@@ -152,13 +152,17 @@ phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl.
 ```
 project sẽ chia theo 3 tầng
     -Presentation layer (MVC| controller, model, view)
-    -business Logic
+    -business Logic    : tầng sử lý logic
     -data access layer (DAO): kết nối trực tiếp với csdl 
 ```
 tạo packages cho các tầng sử lý logic(_business Logic_) có tên **com.phucvm.service** và tầng Dao(_data access layer_) **com.phucvm.dao** 
 
-trong tầng **Dao** tạo 1 packages **com.phucvm.dao.impl** 
+**Trong tầng _Dao_** tạo 1 packages **com.phucvm.dao.impl** 
 - trong **com.phucvm.dao**  tạo các interface có tên bắt đầu bằng i, vidu : **iUserName**
 - trong  **com.phucvm.dao.impl** tạo tầng dao UserName implements iUserName**
 - mục đích của tạo interface dựa vào cái này [Dependency inversion principle](https://toidicodedao.com/2015/03/24/solid-la-gi-ap-dung-cac-nguyen-ly-solid-de-tro-thanh-lap-trinh-vien-code-cung/)
 - _Trong jdbc thì kết quả trả về là 1 đối tượng_ [Result Sets](https://www.tutorialspoint.com/jdbc/jdbc-result-sets.htm)
+
+**Trong tầng _service_** tạo interface có tên bắt đầu bằng _i +name + service_  vidu: **iUserNameService**
+
+Tạo packages trong **com.phucvm.service.impl** cũng **implements iUserNameService**
