@@ -2,7 +2,7 @@
 ### tạo server dùng apache tomcat trên eclipse
 ### tạo project sử dụng maven
 sau khi tạo xong cấu hình cho project sử dụng dc java 8
- -trong file pom.xml
+ -trong file **pom.xml**
  [chi tiết tham khảo thêm](https://mkyong.com/maven/how-to-tell-maven-to-use-java-8/)
  `<properties>`
         `<maven.compiler.target>1.8</maven.compiler.target>`
@@ -26,6 +26,14 @@ sau khi tạo xong cấu hình cho project sử dụng dc java 8
 
 có 2 đoạn trên thì elipse biên dịch sẽ chạy dc trên jdk 1.8
 xây dựng project theo MVC
-- trong thư mục **webapp** tạo 1 thư mục **WEB-INF** trong thư mục **WEB-INF** tạo 1 file **web.xml**
+- trong thư mục **webapp** tạo 1 thư mục **WEB-INF** trong thư mục **WEB-INF** tạo 1 file **web.xml** đồng thời trong **webapp** tạo 1 folder **views** 
+- trong **web.xml** [chi tiết tham khảo thêm tại](https://mkyong.com/web-development/the-web-xml-deployment-descriptor-examples/)
+
+`<web-app xmlns="http://java.sun.com/xml/ns/javaee"`
+	      `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`
+	      `xsi:schemaLocation="http://java.sun.com/xml/ns/javaee `
+	      `http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"`
+	      `version="3.0">`
+`</web-app>`
 
 
