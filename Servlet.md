@@ -35,6 +35,12 @@ xây dựng project theo MVC
 	      `http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"`
 	      `version="3.0">`
 `<display-name>tên dự án</display-name>`
-`</web-app>`
 
+`<welcome-file-list>  `
+   `<welcome-file>index.jsp</welcome-file>  `
+   `<welcome-file>default.html</welcome-file>  `
+`</welcome-file-list> ` 
+`</web-app>`
+- trong thư mục **web-app** tạo 1 file jsp có tên là **index.jsp**
+- đoạn `<welcome-file-list>` được thêm trong **web-app** mục đích là những file mặc định sẽ chạy đầu tiên khi start project ở đây là file index.jsp hoặc file default.html _(chỉ cần 1 trong 2)_
 
