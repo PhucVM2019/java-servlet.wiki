@@ -43,7 +43,7 @@ xây dựng project theo MVC
 `</web-app>`
 - trong thư mục **web-app** tạo 1 file jsp có tên là **index.jsp**
 - đoạn `<welcome-file-list>` được thêm trong **web-app** mục đích là những file mặc định sẽ chạy đầu tiên khi start project ở đây là file index.jsp hoặc file default.html _(chỉ cần 1 trong 2)_
-- khi làm việc với servlet thì luôn làm việc với 2 library luôn luôn phải có là [jsp api ](https://mvnrepository.com/artifact/javax.servlet/jsp-api/2.0) và [servlet API](https://mvnrepository.com/artifact/javax.servlet/servlet-api/2.5) thì để maven có thể dowload về thì cần có 
+- khi làm việc với servlet thì luôn làm việc với 2 library luôn luôn phải có là [jsp api ](https://mvnrepository.com/artifact/javax.servlet/jsp-api/2.0) và [servlet API](https://mvnrepository.com/artifact/javax.servlet/servlet-api/2.5). Để maven có thể dowload về thì cần có 
 `  <dependencies>`
     `<!-- https://mvnrepository.com/artifact/javax.servlet/jsp-api -->`
     `<dependency>`
@@ -65,7 +65,8 @@ trong **properties** có thể tự định nghĩa các version của các thư 
 ### tạo controller
 tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý phân biệt controller cho user và cho admin nếu thiết kế 2 phần này trên cùng 1 project 👍  _(com.phucvm.controller.user && com.phucvm.controller.admin)_ xong tạo class có tên **HomeController** để sử dụng được HomeController thì cần **extends HttpServlet** [(xem thêm tại)](https://docs.oracle.com/cd/E13214_01/wli/docs81/javadoc/adk/com/bea/web/ControllerServlet.html) 
 - thay vì dùng [_servlet-mapping_](https://docs.oracle.com/cd/E13222_01/wls/docs92/webapp/configureservlet.html) trong file **web.xml** để có thể định nghĩa và gọi được controller. Thì có thể dùng Annotation khá là đơn giản đấy là @WebServlet [(chi tiết)](https://www.codejava.net/java-ee/servlet/webservlet-annotation-examples) 
-trong controller tạo doGet và doPost
+trong controller tạo _doGet_ và _doPost_
 - _protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
 - _protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
-
+### Tạo View
+trong thư mục **webapp/views** tạo file _**home.jsp**_ 
