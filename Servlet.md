@@ -84,8 +84,8 @@ trong file thư mục webap/index.jsp thêm `<%@ taglib prefix = "c" uri = "http
 trong doGet của HomController 
 ```
 protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
-rd.forward(req, resp)
+   RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
+   rd.forward(req, resp)
 }
 ```
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
