@@ -70,5 +70,11 @@ tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý
 - _protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}_
 ### Tạo View
 trong thư mục **webapp/views** tạo file _**home.jsp**_ 
-trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [(thư viện import jstl)](https://mvnrepository.com/artifact/jstl/jstl/1.2)
+trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
 trong file thư mục webap/index.jsp thêm `<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> <c:redirect url = "/trang-chu"/>` 
+- trong servlet để có thể trả về view thì cần làm quen với _**RequestDispatcher**_ 
+trong doGet của HomController 
+>  _protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+> RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
+> rd.forward(req, resp)
+> }_
