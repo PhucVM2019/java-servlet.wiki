@@ -67,6 +67,14 @@ Xây dựng project theo MVC
           <version>2.5</version>
           <scope>provided</scope>
       </dependency>
+
+     <!-- https://mvnrepository.com/artifact/jstl/jstl -->
+     <dependency>
+        <groupId>jstl</groupId>
+        <artifactId>jstl</artifactId>
+        <version>1.2</version>
+     </dependency>
+
    </dependencies>
 ```
 trong **properties** có thể tự định nghĩa các version của các thư viện rồi gọi lại trong thư viện bằng ```${định nghĩa version}```
