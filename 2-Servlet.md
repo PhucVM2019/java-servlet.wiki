@@ -137,6 +137,8 @@ trong web-inf tạo 1 file **decorators.xml**
     </decorator>
 </decorators>
 ```
+decorators để định nghĩa và phân chia bố cục website theo partial view như trong asp.net :)
+- trong thư mục tạo 1 thư mục decorators trong webapp/decorators
 
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
