@@ -114,6 +114,30 @@ protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws Se
 
 - Sử dụng **sitemesh decorator** [(link chi tiết) ](https://mvnrepository.com/artifact/opensymphony/sitemesh/2.4.2) để phân chia view thành các **Partial View** 
 
+trong web-inf tạo 1 file **decorators.xml** 
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<decorators defaultdir="/decorators">
+    <!-- Any urls that are excluded will never be decorated by Sitemesh -->
+    <excludes>
+        <pattern>/api*</pattern>
+    </excludes>
+    
+    <!-- apply Sitemesh default template -->
+    <decorator name="admin" page="admin.jsp">
+        <pattern>/admin*</pattern>
+    </decorator>
+    
+    <decorator name="web" page="web.jsp">
+        <pattern>/*</pattern>
+    </decorator>
+    
+    <decorator name="login" page="login.jsp">
+        <pattern>/dang-nhap</pattern>
+    </decorator>
+</decorators>
+```
+
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
