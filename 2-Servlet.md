@@ -151,6 +151,7 @@ phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl.
    </body>
 </html>
 ```
+### Tạo file dùng chung chứa các thư viện hay dùng cho view
 Để xử lý những phần hay dùng trong view ví dụ: ```<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>``` thì ta nên tạo 1 thư mục webapp/common/taglib.jsp trong taglib.jsp chứa tất cả các thư viện dùng chung
 ```
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
