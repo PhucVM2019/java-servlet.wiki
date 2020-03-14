@@ -102,10 +102,13 @@ trong file thư mục **webap/index.jsp** thêm
 trong doGet của HomController 
 ```
 protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-   RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
+   RequestDispatcher rd = req.getDispatcher("/views/home.jsp");
    rd.forward(req, resp);
 }
 ```
+
+Sử dụng **sitemesh decorator** [link chi tiết ](https://mvnrepository.com/artifact/opensymphony/sitemesh/2.4.2)
+
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
@@ -122,7 +125,7 @@ public class HomeController extends HttpServlet{
         UserModel UserModel  = new UserModel();
         UserModel.setFullName("hello Phuc");
         request.setAttribute("model", UserModel);
-        RequestDispatcher rd = request.getDispatcher("/views/home.jsp");
+        RequestDispatcher rd = req.getDispatcher("/views/home.jsp");
         rd.forward(req, resp);
     }
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
