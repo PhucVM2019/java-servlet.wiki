@@ -138,8 +138,16 @@ trong web-inf tạo 1 file **decorators.xml**
 </decorators>
 ```
 decorators để định nghĩa và phân chia bố cục website theo partial view như trong asp.net :)
-- trong thư mục tạo 1 thư mục decorators trong webapp/decorators
-
+- trong thư mục tạo 1 thư mục decorators trong webapp/decorators, tạo 2 file **web.jsp ** và **admin.jsp** thì đây là 2 trang master layout
+tạo 1 folder **decorators** nằm trong webapp/decorators (là trang **master layout** của user) 
+có sử dụng 
+```
+<%@ taglib prefix="decorator" uri="http://www.opensymphony.com/sitemesh/decorator" %>
+```
+là thư viện của **decorators** tương tự như **jstl** và để sử dụng định nghĩa body thì dùng có pháp
+```
+   <decorator:body />
+```
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
@@ -186,6 +194,7 @@ phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl.
 ở đâu có sử dụng chỉ cần include taglib vào bằng cú pháp sau
 ```
 <%@include file="common/taglib.jsp" %>
+
 ```
 ### Basic nhất để tương tác với model 👍 
 **_note : để nhúng link file js hay css trong jsp _**
