@@ -73,7 +73,12 @@ Xây dựng project theo MVC
         <artifactId>jstl</artifactId>
         <version>1.2</version>
      </dependency>
-
+     <!-- https://mvnrepository.com/artifact/opensymphony/sitemesh -->
+		<dependency>
+			<groupId>opensymphony</groupId>
+			<artifactId>sitemesh</artifactId>
+			<version>2.4.2</version>
+		</dependency>
    </dependencies>
 ```
 trong **properties** có thể tự định nghĩa các version của các thư viện rồi gọi lại trong thư viện bằng ```${định nghĩa version}```
