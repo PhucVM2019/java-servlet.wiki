@@ -148,6 +148,17 @@ là thư viện của **decorators** tương tự như **jstl** và để sử d
 ```
    <decorator:body />
 ```
+để **decorator **có thể hiểu được website đang đc chạy vào url nào thì trong **web.xml** cần thêm đoạn sau 
+```
+	<filter>
+		<filter-name>sitemesh</filter-name>
+		<filter-class>com.opensymphony.module.sitemesh.filter.PageFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>sitemesh</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+```
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
