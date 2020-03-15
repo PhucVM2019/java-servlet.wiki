@@ -166,7 +166,7 @@ cú pháp trên để website có thể hiểu nơi nào được định nghĩa
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
 ## Tiếp theo để tương tác được với model
-tạo model **com.phucvm.modal** _(tenmien.domain.controller)_ và tạo 1 class **News **
+tạo model **com.phucvm.modal** _(tenmien.domain.controller)_ và tạo 1 class **News**
 ```
 package common.phucvm.model;
 
