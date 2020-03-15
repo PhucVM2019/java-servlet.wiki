@@ -166,8 +166,94 @@ cú pháp trên để website có thể hiểu nơi nào được định nghĩa
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
 ## Tiếp theo để tương tác được với model
-tạo model **com.phucvm.modal** _(tenmien.domain.controller)_ và tạo 1 class **UserModel**
+tạo model **com.phucvm.modal** _(tenmien.domain.controller)_ và tạo 1 class **News **
+```
+package common.phucvm.model;
 
+import java.sql.Timestamp;
+
+public class News {
+	private long id;
+	private long id_category;
+	private String title;
+	private String description;
+	private String content;
+	private long id_user;
+	private int status;
+	private Timestamp createddate;
+	private Timestamp modifieddate;
+	private Timestamp createdby;
+	private Timestamp modifiedby;
+	
+	public long getId() {
+		return id;
+	}
+	public void setId(long id) {
+		this.id = id;
+	}
+	public long getId_category() {
+		return id_category;
+	}
+	public void setId_category(long id_category) {
+		this.id_category = id_category;
+	}
+	public String getTitle() {
+		return title;
+	}
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	public String getDescription() {
+		return description;
+	}
+	public void setDescription(String description) {
+		this.description = description;
+	}
+	public String getContent() {
+		return content;
+	}
+	public void setContent(String content) {
+		this.content = content;
+	}
+	public long getId_user() {
+		return id_user;
+	}
+	public void setId_user(long id_user) {
+		this.id_user = id_user;
+	}
+	public int getStatus() {
+		return status;
+	}
+	public void setStatus(int status) {
+		this.status = status;
+	}
+	public Timestamp getCreateddate() {
+		return createddate;
+	}
+	public void setCreateddate(Timestamp createddate) {
+		this.createddate = createddate;
+	}
+	public Timestamp getModifieddate() {
+		return modifieddate;
+	}
+	public void setModifieddate(Timestamp modifieddate) {
+		this.modifieddate = modifieddate;
+	}
+	public Timestamp getCreatedby() {
+		return createdby;
+	}
+	public void setCreatedby(Timestamp createdby) {
+		this.createdby = createdby;
+	}
+	public Timestamp getModifiedby() {
+		return modifiedby;
+	}
+	public void setModifiedby(Timestamp modifiedby) {
+		this.modifiedby = modifiedby;
+	}
+}
+
+```
 để controller có thể tương tác được với model 
 
 ```
