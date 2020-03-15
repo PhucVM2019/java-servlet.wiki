@@ -1,4 +1,4 @@
-# Cơ dở dữ liệu trên mysql
+# Cơ dở dữ liệu trên mysql, tạo mấy bảng demo
 ```
 use newjava;
 create table role(
