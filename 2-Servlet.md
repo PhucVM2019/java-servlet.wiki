@@ -111,10 +111,10 @@ protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws Se
    rd.forward(req, resp);
 }
 ```
-
+### ghép giao diện
 - Sử dụng **sitemesh decorator** [(link chi tiết) ](https://mvnrepository.com/artifact/opensymphony/sitemesh/2.4.2) để phân chia view thành các **Partial View** 
 
-trong web-inf tạo 1 file **decorators.xml** 
+trong **WEB-INF** tạo 1 file **decorators.xml** 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <decorators defaultdir="/decorators">
@@ -148,6 +148,8 @@ là thư viện của **decorators** tương tự như **jstl** và để sử d
 ```
    <decorator:body />
 ```
+cú pháp trên để website có thể hiểu nơi nào được định nghĩa ```<decorator:body />``` thì nơi đó nội dung sẽ được thay đổi theo các trang, còn các trang có phần giống nhau thì được ```<%@include file=" " %>``` 
+- các trang **partial view** được tạo : trong common tạo thư mục partial **(common/partial)** trong đó tạo các partial dùng chung.
 để **decorator **có thể hiểu được website đang đc chạy vào url nào thì trong **web.xml** cần thêm đoạn sau 
 ```
 	<filter>
@@ -159,6 +161,7 @@ là thư viện của **decorators** tương tự như **jstl** và để sử d
 		<url-pattern>/*</url-pattern>
 	</filter-mapping>
 ```
+- các trang có view thay đổi được tạo trong **webapp/views** (vidu:webapp/views/home.jsp)
 ### Như vậy là đã có thể chạy 1 project cơ bản và có thể in ra hello world 💯 
 để build project thì cần chạy _**mvn clean install**_ trong terminal (click chuột phải project chọn _show in local terminal_)
 
