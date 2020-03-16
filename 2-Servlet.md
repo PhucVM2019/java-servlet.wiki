@@ -4,7 +4,7 @@
 sau khi tạo xong cấu hình cho project sử dụng dc java 8
 - trong file **pom.xml**
  [chi tiết tham khảo thêm](https://mkyong.com/maven/how-to-tell-maven-to-use-java-8/)
-``` 
+```.xml
 <properties>
         <maven.compiler.target>1.8</maven.compiler.target>
         <maven.compiler.source>1.8</maven.compiler.source>
