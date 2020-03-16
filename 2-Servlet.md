@@ -12,7 +12,7 @@ sau khi tạo xong cấu hình cho project sử dụng dc java 8
 ```
 - thêm 1 đoạn này nữa
 
-```
+```.xml
 <build>
      <plugins>
           <plugin>
@@ -34,7 +34,7 @@ Xây dựng project theo MVC
 - tạo thư mục WEB_INF 👍 [xem thêm](https://stackoverflow.com/questions/31835033/web-xml-is-missing-and-failonmissingwebxml-is-set-to-true)
 - trong thư mục **webapp** tạo 1 thư mục **WEB-INF** trong thư mục **WEB-INF** tạo 1 file **web.xml** đồng thời trong **webapp** tạo 1 folder **views** 
 - trong **web.xml** [chi tiết tham khảo thêm tại](https://mkyong.com/web-development/the-web-xml-deployment-descriptor-examples/)
-```
+```.xml
 <web-app xmlns="http://java.sun.com/xml/ns/javaee"
 	      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	      xsi:schemaLocation="http://java.sun.com/xml/ns/javaee 
@@ -51,7 +51,7 @@ Xây dựng project theo MVC
 - trong thư mục **web-app** tạo 1 file jsp có tên là **index.jsp**
 - đoạn `<welcome-file-list>` được thêm trong **web-app** mục đích là những file mặc định sẽ chạy đầu tiên khi start project ở đây là file index.jsp hoặc file default.html _(chỉ cần 1 trong 2)_
 - khi làm việc với servlet thì luôn làm việc với 2 library luôn luôn phải có là [jsp api ](https://mvnrepository.com/artifact/javax.servlet/jsp-api/2.0) và [servlet API](https://mvnrepository.com/artifact/javax.servlet/servlet-api/2.5). Để maven có thể dowload về thì cần có 
-```
+```.xml
   <dependencies>
     <!-- https://mvnrepository.com/artifact/javax.servlet/jsp-api -->
     <dependency>
@@ -88,7 +88,7 @@ tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý
 - trong controller tạo _doGet_ và _doPost_
 
 chú ý : **@WebServlet** chỉ dùng được khi **javax.servlet-api** có **version 3.0.x** trở lên
-```
+```.java
 @WebServlet(urlPatterns = {"/trang-chu"}
 public class HomeController extends HttpServlet{
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
@@ -99,7 +99,7 @@ public class HomeController extends HttpServlet{
 trong thư mục **webapp/views** tạo file _**home.jsp**_ 
 trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
 trong file thư mục **webap/index.jsp** thêm 
-```
+```.jsp
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> 
 <c:redirect url = "/trang-chu"/>
 ```
@@ -115,7 +115,7 @@ protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws Se
 - Sử dụng **sitemesh decorator** [(link chi tiết) ](https://mvnrepository.com/artifact/opensymphony/sitemesh/2.4.2) để phân chia view thành các **Partial View** 
 
 trong **WEB-INF** tạo 1 file **decorators.xml** 
-```
+```.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <decorators defaultdir="/decorators">
     <!-- Any urls that are excluded will never be decorated by Sitemesh -->
@@ -145,13 +145,13 @@ có sử dụng
 <%@ taglib prefix="decorator" uri="http://www.opensymphony.com/sitemesh/decorator" %>
 ```
 là thư viện của **decorators** tương tự như **jstl** và để sử dụng định nghĩa body thì dùng có pháp
-```
+```.jsp
    <decorator:body />
 ```
 cú pháp trên để website có thể hiểu nơi nào được định nghĩa ```<decorator:body />``` thì nơi đó nội dung sẽ được thay đổi theo các trang, còn các trang có phần giống nhau thì được ```<%@include file=" " %>``` 
 - các trang **partial view** được tạo : trong common tạo thư mục partial **(common/partial)** trong đó tạo các partial dùng chung.
 để **decorator **có thể hiểu được website đang đc chạy vào url nào thì trong **web.xml** cần thêm đoạn sau 
-```
+```.xml
 	<filter>
 		<filter-name>sitemesh</filter-name>
 		<filter-class>com.opensymphony.module.sitemesh.filter.PageFilter</filter-class>
@@ -167,7 +167,7 @@ cú pháp trên để website có thể hiểu nơi nào được định nghĩa
 
 ## Tiếp theo để tương tác được với model
 tạo model **com.phucvm.modal** _(tenmien.domain.controller)_ và tạo 1 class **News**
-```
+```.java
 package common.phucvm.model;
 
 import java.sql.Timestamp;
@@ -256,7 +256,7 @@ public class News {
 ```
 để controller có thể tương tác được với model 
 
-```
+```.java
 @WebServlet(urlPatterns = {"/trang-chu"}
 public class HomeController extends HttpServlet{
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -272,7 +272,7 @@ public class HomeController extends HttpServlet{
 ```
 trong ```request.setAttribute("model", UserModel);```  _**model**_ ở đây là biến trả kết quả ra **view** 
 phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl. Trong file home.jsp
-```
+```.jsp
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> 
 <!DOCTYPE html>
 <html>
@@ -287,18 +287,18 @@ phía view để lấy ra được kết quả chúng ta vẫn sử dụng jstl.
 ```
 ### Tạo file dùng chung chứa các thư viện hay dùng cho view
 Để xử lý những phần hay dùng trong view ví dụ: ```<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>``` thì ta nên tạo 1 thư mục webapp/common/taglib.jsp trong taglib.jsp chứa tất cả các thư viện dùng chung
-```
+```.jsp
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>
 ...
 ```
 ở đâu có sử dụng chỉ cần include taglib vào bằng cú pháp sau
-```
+```.jsp
 <%@include file="common/taglib.jsp" %>
 
 ```
 ### Basic nhất để tương tác với model 👍 
 **_note : để nhúng link file js hay css trong jsp _**
-```
+```.jsp
 <link rel="stylesheet" type="text/css" href="<c:url value='_link file_' ">
 <script type="text/javascript" src="<c:url value='_link file_'"></script>
 ```
