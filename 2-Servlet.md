@@ -1,6 +1,10 @@
 # servlet
 ### tạo server dùng apache tomcat trên eclipse
 ### tạo project sử dụng maven
+-sau khi tạo xong project sẽ có lỗi vì chưa có file WEB_INF/web.xml
+  1.Right click on **Deployment Descriptor** in **Project Explorer**.
+  2.Select **Generate Deployment Descriptor Stub**
+  ==>It will generate **WEB-INF** folder in **src/main/webapp** and an **web.xml** in it.
 sau khi tạo xong cấu hình cho project sử dụng dc java 8
 - trong file **pom.xml**
  [chi tiết tham khảo thêm](https://mkyong.com/maven/how-to-tell-maven-to-use-java-8/)
