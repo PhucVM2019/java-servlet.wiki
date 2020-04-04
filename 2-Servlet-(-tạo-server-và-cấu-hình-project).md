@@ -154,12 +154,12 @@ decorators để định nghĩa và phân chia bố cục website theo partial v
 - trong thư mục tạo 1 thư mục **decorators** trong **webapp/decorators**, tạo 2 file **web.jsp** và **admin.jsp** thì đây là 2 trang master layout
 tạo 1 folder **decorators** nằm trong webapp/decorators (là trang **master layout** của user) 
 có sử dụng 
-```
-<%@ taglib prefix="decorator" uri="http://www.opensymphony.com/sitemesh/decorator" %>
+```.jsp
+<%@ taglib prefix="decorator" uri="http://www.opensymphony.com/sitemesh/decorator" %> <!--decorator : dùng để quy định gọi trong masterPage-->
 ```
 là thư viện của **decorators** tương tự như **jstl** và để sử dụng định nghĩa body thì dùng có pháp
 ```.jsp
-   <decorator:body />
+   <decorator:body />   <!--taglib prefix="decorator" : quy định ở đây-->
 ```
 cú pháp trên để website có thể hiểu nơi nào được định nghĩa ```<decorator:body />``` thì nơi đó nội dung sẽ được thay đổi theo các trang, còn các trang có phần giống nhau thì được ```<%@include file=" " %>``` 
 - các trang **partial view** được tạo : trong common tạo thư mục partial **(common/partial)** trong đó tạo các partial dùng chung.
