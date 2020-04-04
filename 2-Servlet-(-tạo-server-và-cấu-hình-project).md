@@ -102,7 +102,7 @@ tạo 1 packages **com.phucvm.controller** _(tenmien.domain.controller)_ chú ý
 
 chú ý : **@WebServlet** chỉ dùng được khi **javax.servlet-api** có **version 3.0.x** trở lên
 ```.java
-@WebServlet(urlPatterns = {"/trang-chu"}
+@WebServlet(urlPatterns = {"/trang-chu"})
 public class HomeController extends HttpServlet{
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {}
