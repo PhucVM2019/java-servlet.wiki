@@ -110,7 +110,7 @@ public class HomeController extends HttpServlet{
 ```
 ### Tạo View
 trong thư mục **webapp/views** tạo file _**home.jsp**_ 
-trong **jsp **có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
+trong **jsp** có 1 library là [_**jstl**_](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) để có thể sử dụng jstl cần import thư viện [_(thư viện import jstl)_](https://mvnrepository.com/artifact/jstl/jstl/1.2)
 trong file thư mục **webap/index.jsp** thêm 
 ```.jsp
 <%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %> 
@@ -151,7 +151,7 @@ trong **WEB-INF** tạo 1 file **decorators.xml**
 </decorators>
 ```
 decorators để định nghĩa và phân chia bố cục website theo partial view như trong asp.net :)
-- trong thư mục tạo 1 thư mục decorators trong webapp/decorators, tạo 2 file **web.jsp ** và **admin.jsp** thì đây là 2 trang master layout
+- trong thư mục tạo 1 thư mục **decorators** trong **webapp/decorators**, tạo 2 file **web.jsp** và **admin.jsp** thì đây là 2 trang master layout
 tạo 1 folder **decorators** nằm trong webapp/decorators (là trang **master layout** của user) 
 có sử dụng 
 ```
