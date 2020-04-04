@@ -6,7 +6,7 @@
 ### Để add server cho project (sau khi tạo project)
 - Click chuột phải chọn **Properties** -> **Java buil Part** -> **Libraries** ->**Maven Dependencies** --> **Add Libries** -> **Server Runtime** -> **tomcat vừa tạo** _(Xong)_
 ### Tạo project sử dụng maven
--sau khi tạo xong project sẽ có lỗi vì chưa có file WEB_INF/web.xml
+-sau khi tạo xong project sẽ có lỗi vì chưa có file **WEB_INF/web.xml**
 
   1.Right click on **Deployment Descriptor** in **Project Explorer**.
 
