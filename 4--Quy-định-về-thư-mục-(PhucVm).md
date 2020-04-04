@@ -1,0 +1,3 @@
+- **src/webapp/common** - chứa các file dùng chung
+- **decorators** -chưa trang masterpage
+- **WEB-INF** 
