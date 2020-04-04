@@ -159,7 +159,7 @@ có sử dụng
 ```
 là thư viện của **decorators** tương tự như **jstl** và để sử dụng định nghĩa body thì dùng có pháp
 ```.jsp
-   <decorator:body />   <!--taglib prefix="decorator" : quy định ở đây-->
+   <decorator:body />   <!--decoratorlà biến khai báo trong taglib prefix="decorator"-->
 ```
 cú pháp trên để website có thể hiểu nơi nào được định nghĩa ```<decorator:body />``` thì nơi đó nội dung sẽ được thay đổi theo các trang, còn các trang có phần giống nhau thì được ```<%@include file=" " %>``` 
 - các trang **partial view** được tạo : trong common tạo thư mục partial **(common/partial)** trong đó tạo các partial dùng chung.
