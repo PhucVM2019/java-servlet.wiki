@@ -3,7 +3,8 @@
 - Dowload tomcat tại [link](http://tomcat.apache.org/download-80.cgi)
 - Giải nén thư mục vừa dowload vào 1 thư mục nào đấy trong ổ C or D tùy thích ✌️ 
 - mở Eclipse chọn **Window/References** -> **Runtime Evinroments** chọn **Add**  chọn server tương ứng với file tomcat vừa tải, chọn đến thư mục chưa file tomcat vừa giải nén, add là xong 💃 
-
+### Để add server cho project (sau khi tạo project)
+- Click chuột phải chọn **Properties** -> **Java buil Part** -> **Libraries** ->**Maven Dependencies** --> **Add Libries** -> **Server Runtime** -> **tomcat vừa tạo** _(Xong)_
 ### Tạo project sử dụng maven
 -sau khi tạo xong project sẽ có lỗi vì chưa có file WEB_INF/web.xml
 
