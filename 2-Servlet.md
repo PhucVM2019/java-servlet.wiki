@@ -1,5 +1,9 @@
 # servlet
 ### tạo server dùng apache tomcat trên eclipse
+- Dowload tomcat tại [link](http://tomcat.apache.org/download-80.cgi)
+- Giải nén thư mục vừa dowload vào 1 thư mục nào đấy trong ổ C or D tùy thích ✌️ 
+- mở Eclipse chọn **Window/References** -> **Runtime Evinroments** chọn **Add**  chọn server tương ứng với file tomcat vừa tải, chọn đến thư mục chưa file tomcat vừa giải nén, add là xong 💃 
+
 ### tạo project sử dụng maven
 -sau khi tạo xong project sẽ có lỗi vì chưa có file WEB_INF/web.xml
 
