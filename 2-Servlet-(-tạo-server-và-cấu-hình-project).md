@@ -334,4 +334,4 @@ tạo packages cho các tầng sử lý logic(_business Logic_) có tên **com.p
 
 Tạo packages trong **com.phucvm.service.impl** cũng **implements iUserNameService**
 xong cấu trúc đơn giản theo đúng mô hình 3 tầng 
-- **Lý do phải có 1 lớp interFace riêng vì code theo chuẩn Dependency injection **
+- **Lý do phải có 1 lớp interFace riêng vì code theo chuẩn Dependency injection [đọc thử](https://www.journaldev.com/2394/java-dependency-injection-design-pattern-example-tutorial)**
