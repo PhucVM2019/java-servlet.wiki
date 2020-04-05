@@ -22,3 +22,4 @@ trong **WEB-INF** -> tạo file **decorator.xml**
 có **defaultdir** sẽ quy định trang masterpage của website là 2 trang  ```<decorator name="admin" page="admin.jsp">``` và 
 ```<decorator name="web" page="web.jsp">```
 trong **WEB-INF/decorators/web.jsp** 
+còn các trang như trang home hay trang chi tiết sản phẩm thì được quy định trong controller 
