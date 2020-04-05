@@ -1,0 +1,2 @@
+1. Khi dùng maven dowload JDBC của orcl gặp lỗi này "Missing artifact com.oracle:ojdbc14:jar:10.2.0.3.0"
+cách sử lý: tham khảo tại (https://blogs.oracle.com/dev2dev/get-oracle-jdbc-drivers-and-ucp-from-oracle-maven-repository-without-ides)
