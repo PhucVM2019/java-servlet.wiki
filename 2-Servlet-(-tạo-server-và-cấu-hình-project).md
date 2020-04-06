@@ -338,3 +338,10 @@ xong cấu trúc đơn giản theo đúng mô hình 3 tầng
 
 - tạo 1 tầng Service(Xử lý logic) có nhiệm vụ **return** tầng DAO
 - Controller chỉ làm nhiệm vụ duy nhất : trả về view và nó return model (Data) còn model data lấy từ tầng service(tầng logic).
+
+
+## Để maven có thể dowload thư viện JDB thì cần có thư viện JDBC trên máy trước, không như sql hay mysql chỉ cần coppy vào maven là có thể dowload thì orcl phải dowload về local chạy rồi mới có thể dùng nếu không sẽ bị lỗi 
+[xem thêm tại](https://mkyong.com/maven/how-to-add-oracle-jdbc-driver-in-your-maven-local-repository/)
+```.cmd
+mvn install:install-file -Dfile=d:/PhucVM/DOS/ojdbc6.jar -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.4 -Dpackaging=jar
+```
