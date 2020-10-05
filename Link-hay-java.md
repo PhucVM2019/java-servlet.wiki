@@ -1,0 +1,1 @@
+1:springboot-jwt-starter -  https://github.com/bfwg/springboot-jwt-starter
